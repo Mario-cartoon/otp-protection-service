@@ -12,6 +12,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * DAO для записей пользователей и поиска администратора.
+ */
 public class UserDao {
     public User insert(Connection connection, String login, String passwordHash, boolean isAdmin) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement("""

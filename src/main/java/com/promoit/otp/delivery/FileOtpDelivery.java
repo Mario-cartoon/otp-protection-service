@@ -8,6 +8,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 
+/**
+ * Записывает сообщения доставки OTP в файл с дописыванием в конец.
+ */
 public class FileOtpDelivery implements OtpDelivery {
     private final DeliveryChannel channel;
     private final Path outboxFile;
@@ -34,4 +37,3 @@ public class FileOtpDelivery implements OtpDelivery {
         }
     }
 }
-

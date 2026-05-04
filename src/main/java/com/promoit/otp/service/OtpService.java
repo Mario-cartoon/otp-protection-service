@@ -19,6 +19,9 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.Optional;
 
+/**
+ * Реализует генерацию, проверку и просрочку OTP-кодов.
+ */
 public class OtpService {
     private static final SecureRandom RANDOM = new SecureRandom();
 

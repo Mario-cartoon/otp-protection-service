@@ -5,6 +5,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Минимальные JSON-хелперы для разбора запросов и сериализации ответов.
+ */
 public final class JsonUtils {
     private JsonUtils() {
     }

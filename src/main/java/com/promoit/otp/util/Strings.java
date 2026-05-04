@@ -1,5 +1,8 @@
 package com.promoit.otp.util;
 
+/**
+ * Утилиты для работы со строками, используемые в приложении.
+ */
 public final class Strings {
     private Strings() {
     }
@@ -15,4 +18,3 @@ public final class Strings {
         return value.trim();
     }
 }
-

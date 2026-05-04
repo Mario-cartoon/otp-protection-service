@@ -12,6 +12,9 @@ import java.nio.file.Paths;
 import java.util.Objects;
 import java.util.Properties;
 
+/**
+ * Загружает настройки приложения из ресурсов, локальных переопределений и переменных окружения.
+ */
 public class AppConfig {
     private final String dbUrl;
     private final String dbUser;
@@ -40,14 +43,19 @@ public class AppConfig {
     }
 
     public static AppConfig load() {
+        Properties properties = loadProperties("application.properties");
+        return new AppConfig(properties);
+    }
+
+    public static Properties loadProperties(String resourceName) {
         Properties properties = new Properties();
         try {
-            try (InputStream input = AppConfig.class.getClassLoader().getResourceAsStream("application.properties")) {
+            try (InputStream input = AppConfig.class.getClassLoader().getResourceAsStream(resourceName)) {
                 if (input != null) {
                     properties.load(input);
                 }
             }
-            Path local = Paths.get("application.properties");
+            Path local = Paths.get(resourceName);
             if (Files.exists(local)) {
                 try (InputStream input = Files.newInputStream(local)) {
                     Properties override = new Properties();
@@ -56,9 +64,9 @@ public class AppConfig {
                 }
             }
         } catch (IOException e) {
-            throw new UncheckedIOException("Failed to load configuration", e);
+            throw new UncheckedIOException("Failed to load configuration: " + resourceName, e);
         }
-        return new AppConfig(properties);
+        return properties;
     }
 
     private static String require(Properties props, String key, String envKey, String defaultValue) {

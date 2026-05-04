@@ -1,5 +1,8 @@
 package com.promoit.otp.domain;
 
+/**
+ * Представляет текущего аутентифицированного пользователя, извлечённого из токена.
+ */
 public class AuthenticatedUser {
     private final long id;
     private final String login;

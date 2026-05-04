@@ -10,6 +10,9 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.util.Optional;
 
+/**
+ * DAO для единственной строки конфигурации OTP.
+ */
 public class OtpConfigDao {
     public Optional<OtpConfig> findCurrent(Connection connection) throws SQLException {
         try (PreparedStatement statement = connection.prepareStatement("""
@@ -63,4 +66,3 @@ public class OtpConfigDao {
         return timestamp == null ? null : timestamp.toInstant();
     }
 }
-

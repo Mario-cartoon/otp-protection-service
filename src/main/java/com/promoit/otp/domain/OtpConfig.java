@@ -2,6 +2,9 @@ package com.promoit.otp.domain;
 
 import java.time.Instant;
 
+/**
+ * Конфигурация OTP, хранящаяся в базе данных.
+ */
 public class OtpConfig {
     private final short id;
     private final int codeLength;
@@ -37,4 +40,3 @@ public class OtpConfig {
         return updatedAt;
     }
 }
-

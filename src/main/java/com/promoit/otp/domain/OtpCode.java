@@ -2,6 +2,9 @@ package com.promoit.otp.domain;
 
 import java.time.Instant;
 
+/**
+ * Сохранённый OTP-код с хешем, солью, статусом и временными метками.
+ */
 public class OtpCode {
     private final long id;
     private final long userId;
@@ -68,4 +71,3 @@ public class OtpCode {
         return validatedAt;
     }
 }
-

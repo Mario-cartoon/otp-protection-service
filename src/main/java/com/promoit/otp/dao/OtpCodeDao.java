@@ -14,6 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * DAO для хранения OTP-кодов и обновления их статусов.
+ */
 public class OtpCodeDao {
     public OtpCode insert(Connection connection, long userId, String operationId, DeliveryChannel channel,
                            String codeHash, String codeSalt, Instant expiresAt) throws SQLException {

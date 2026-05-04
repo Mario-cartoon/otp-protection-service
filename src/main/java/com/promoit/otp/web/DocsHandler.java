@@ -7,6 +7,9 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * Отдаёт лёгкие HTML- и OpenAPI-страницы документации.
+ */
 public class DocsHandler implements HttpHandler {
     private static final String OPENAPI_JSON = """
             {
@@ -134,7 +137,7 @@ public class DocsHandler implements HttpHandler {
                               },
                               "destination": {
                                 "type": "string",
-                                "description": "Target email, phone or chat id depending on channel",
+                                "description": "Target email address for EMAIL or phone number for SMS",
                                 "example": "user@example.com"
                               }
                             }

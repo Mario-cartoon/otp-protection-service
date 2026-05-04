@@ -10,6 +10,9 @@ import com.promoit.otp.security.TokenService;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+/**
+ * Обрабатывает сценарии регистрации и аутентификации пользователей.
+ */
 public class AuthService {
     private final ConnectionFactory connectionFactory;
     private final UserDao userDao;

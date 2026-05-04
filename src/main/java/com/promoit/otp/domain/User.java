@@ -2,6 +2,9 @@ package com.promoit.otp.domain;
 
 import java.time.Instant;
 
+/**
+ * Сохранённый пользователь приложения с хешем пароля и флагом администратора.
+ */
 public class User {
     private final long id;
     private final String login;

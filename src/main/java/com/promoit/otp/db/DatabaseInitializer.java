@@ -9,6 +9,9 @@ import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.Statement;
 
+/**
+ * Создаёт и мигрирует схему базы данных при старте приложения.
+ */
 public class DatabaseInitializer {
     private final ConnectionFactory connectionFactory;
     private final AppConfig config;

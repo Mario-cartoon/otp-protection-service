@@ -25,6 +25,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
 
+/**
+ * Направляет HTTP-запросы к сервисам аутентификации, администрирования и OTP.
+ */
 public class ApiDispatcher implements HttpHandler {
     private static final Logger LOG = Logger.getLogger(ApiDispatcher.class.getName());
 

@@ -11,6 +11,9 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
 
+/**
+ * Содержит административные операции над пользователями и настройками OTP.
+ */
 public class AdminService {
     private final ConnectionFactory connectionFactory;
     private final UserDao userDao;
@@ -53,4 +56,3 @@ public class AdminService {
         }
     }
 }
-

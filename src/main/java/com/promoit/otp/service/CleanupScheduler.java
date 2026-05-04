@@ -5,6 +5,9 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
+/**
+ * Периодически помечает устаревшие OTP-коды как просроченные.
+ */
 public class CleanupScheduler implements AutoCloseable {
     private static final Logger LOG = Logger.getLogger(CleanupScheduler.class.getName());
 
@@ -26,4 +29,3 @@ public class CleanupScheduler implements AutoCloseable {
         executor.shutdownNow();
     }
 }
-

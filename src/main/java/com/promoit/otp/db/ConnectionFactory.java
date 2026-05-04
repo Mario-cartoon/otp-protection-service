@@ -6,6 +6,9 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
+/**
+ * Открывает JDBC-соединения с использованием активной конфигурации приложения.
+ */
 public class ConnectionFactory {
     private final AppConfig config;
 

@@ -11,6 +11,9 @@ import java.util.Base64;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
+/**
+ * Создаёт и проверяет подписанные токены аутентификации с ограниченным временем жизни.
+ */
 public class TokenService {
     private final byte[] secret;
     private final long ttlMillis;

@@ -2,6 +2,9 @@ package com.promoit.otp.service;
 
 import java.security.SecureRandom;
 
+/**
+ * Генерирует числовые OTP-коды заданной длины.
+ */
 public class OtpCodeGenerator {
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -16,4 +19,3 @@ public class OtpCodeGenerator {
         return builder.toString();
     }
 }
-

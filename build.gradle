@@ -21,5 +21,6 @@ repositories {
 
 dependencies {
     implementation 'org.postgresql:postgresql:42.7.4'
+    implementation 'org.jsmpp:jsmpp:3.0.1'
+    implementation 'org.eclipse.angus:angus-mail:2.0.5'
 }
-

@@ -30,6 +30,9 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.logging.SimpleFormatter;
 
+/**
+ * Точка входа приложения, которая связывает конфигурацию, сервисы и HTTP-обработчики.
+ */
 public class App {
     private static final Logger LOG = Logger.getLogger(App.class.getName());
 
@@ -37,6 +40,7 @@ public class App {
         configureLogging();
 
         AppConfig config = AppConfig.load();
+        var smppProperties = AppConfig.loadProperties("sms.properties");
         ConnectionFactory connectionFactory = new ConnectionFactory(config);
         new DatabaseInitializer(connectionFactory, config).initialize();
 
@@ -45,7 +49,7 @@ public class App {
         OtpCodeDao otpCodeDao = new OtpCodeDao();
         PasswordHasher passwordHasher = new PasswordHasher();
         TokenService tokenService = new TokenService(config.getTokenSecret(), config.getTokenTtlMinutes());
-        OtpDeliveryService deliveryService = new OtpDeliveryService(config.getOutboxDir());
+        OtpDeliveryService deliveryService = new OtpDeliveryService(config.getOutboxDir(), smppProperties);
         OtpCodeGenerator codeGenerator = new OtpCodeGenerator();
         AuthService authService = new AuthService(connectionFactory, userDao, passwordHasher, tokenService);
         AdminService adminService = new AdminService(connectionFactory, userDao, otpConfigDao, otpCodeDao);

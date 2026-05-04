@@ -6,6 +6,9 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
+/**
+ * Хеширует и проверяет пароли с помощью PBKDF2 и соли для каждого пароля.
+ */
 public class PasswordHasher {
     private static final int ITERATIONS = 120_000;
     private static final int KEY_LENGTH = 256;
@@ -54,4 +57,3 @@ public class PasswordHasher {
         return result == 0;
     }
 }
-
