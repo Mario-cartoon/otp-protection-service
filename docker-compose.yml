@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: otp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: otp_service
+      POSTGRES_USER: otp_user
+      POSTGRES_PASSWORD: otp_password
+    ports:
+      - "65432:5432"
+    volumes:
+      - otp_pgdata:/var/lib/postgresql/data
+
+volumes:
+  otp_pgdata:
